@@ -404,7 +404,7 @@ html.rdo #asbar{display:flex}html.cso #asbar{bottom:calc(var(--csh,48vh) + 8px)}
  </div>
  <div class="tab" id="tab-more" hidden>
 <section class="card"><h2 class="ch">שיתוף והתקנה</h2><details class="hn"><summary>מצב שקט אוטומטי בתפילה</summary><div class="g" style="line-height:1.8">יוצרים פעם אחת אייקון במסך הבית. לחיצה אחת עליו מדליקה <b>נא לא להפריע</b> ופותחת את התפילה.<ol style="padding-inline-start:1.3em;margin:.4em 0"><li>פותחים באייפון את האפליקציה <b>קיצורים</b> ולוחצים על <b>+</b>.</li><li>נותנים לקיצור את השם <b>תפילה בשקט</b>.</li><li>מוסיפים את הפעולה <b>הגדרת מצב ריכוז</b>, ובוחרים <b>נא לא להפריע</b> ו<b>הפעלה</b>.</li><li>אם יש אצלכם פעולה של <b>מצב שקט</b>, מוסיפים גם אותה. אם אין, מדלגים.</li><li>מוסיפים את הפעולה <b>פתיחת כתובות URL</b>, ומדביקים בה:<br><span dir="ltr" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">https://claude.ai/artifact/AKiSAQWF8EJM996RiVvd1F</span></li><li>בתפריט של הקיצור בוחרים <b>הוספה למסך הבית</b>.</li></ol><br>כיבוי אוטומטי: בקיצורים ← <b>אוטומציה</b> ← <b>+</b> ← <b>אפליקציה</b> ← Claude ← <b>נסגרת</b> ← <b>הפעלה מיידית</b>, ובפעולה בוחרים לכבות את <b>נא לא להפריע</b>.</div></details><details class="hn"><summary>איך משתמשים באפליקציה אחרי שמישהו שיתף אותה איתי</summary><div class="g" style="line-height:1.7">קישור השיתוף פותח את האפליקציה עם העדכון האחרון. הסימונים, הסימניות וההתקדמות שלך נשמרים רק אצלך.<br>התורה, הנביאים, התהילים, המשנה, רש״י על התורה, תרגום אונקלוס, הסידורים (ספרד ועדות המזרח), הברטנורא ופירושי הנביאים (רש״י ומצודות) מובנים באפליקציה ונפתחים בלי שום חיבור. הטקסטים מאתר ספריא (Sefaria) ברישיון CC-BY-SA. פירושים נוספים (כמו הקהתי) וטקסטים אחרים נטענים דרך Bright Data, ולשם כך צריך חיבור בחשבון ה־Claude שלך:<br>1. ב־Claude: הגדרות ← מחברים (Connectors).<br>2. מוסיפים את Bright Data ומתחברים לחשבון.<br>3. פותחים את האפליקציה מחדש ומאשרים כשהיא מבקשת רשות להשתמש בחיבור.<br>בלי החיבור הכול עובד חוץ מהפירושים הנוספים.</div></details></section>
-  <section class="card"><h2 class="ch">סידור</h2><div class="sidb"><button class="btn" type="button" data-pro="s">שחרית</button><button class="btn" type="button" data-pro="m">מנחה</button><button class="btn" type="button" data-pro="a">ערבית</button></div><div class="g pfs" id="sps" style="margin-top:8px"></div></section>
+  <section class="card"><h2 class="ch">סידור</h2><div class="sidb"><button class="btn" type="button" data-pro="s">שחרית</button><button class="btn" type="button" data-pro="m">מנחה</button><button class="btn" type="button" data-pro="a">ערבית</button></div><div class="sidb" style="margin-top:8px"><button class="btn" type="button" data-pro="l">קידוש לבנה</button></div><div class="g pfs" id="sps" style="margin-top:8px"></div></section>
   <section class="card"><h2 class="ch">שמירת טקסטים באפליקציה</h2><div class="g pfs" id="pfs"></div></section>
   <section class="card" id="xfer"><h2 class="ch">גרסה בלי אינטרנט</h2><div class="g" id="xfn" style="line-height:1.7">מעבירים את הסימונים, הסימניות וההתקדמות בין האפליקציה כאן לבין הגרסה שעובדת בלי אינטרנט.</div><div class="exp" style="margin-top:8px"><button class="btn" type="button" id="xfs">שמירת קובץ העברה</button> <button class="btn" type="button" id="xfl">טעינת קובץ העברה</button></div><p class="note" id="xfm" role="status"></p><input type="file" id="xff" accept=".json,application/json" hidden></section>
   <section class="card"><h2 class="ch">הסימונים שלי <span class="g" id="hlc"></span></h2><div id="hll"></div></section>
@@ -564,6 +564,11 @@ function klLast(w){const c=klCiv(w.e),a=klDawn(c);if(w.e<=a)return{d:c,t:w.e};if
 const klDm=d=>new Date(d).getUTCDate()+'.'+(new Date(d).getUTCMonth()+1);
 const klWd=d=>new Date(d).toLocaleDateString('he-IL',{weekday:'long',timeZone:'UTC'}).replace(/^יום /,'');
 const klHeb=d=>'ליל '+gem(H(d).d)+' '+MN[H(d).m];
+function klCur(){const now=Date.now();for(let k=kOf(now)-1;k<=kOf(now)+1;k++){const x=klW(k);if(x.b>now)return x}return null}
+function klUi(){const w=klCur(),b=document.querySelector('[data-kld]'),t=document.querySelector('[data-klt]');if(!w||!b||!t)return;const now=Date.now(),L=klLast(w),F=klFirst(w),said=!!(log[w.key]||{}).done,open=now>=F.t;
+ t.textContent=!open?'עוד לא הגיע הזמן. מתחילים '+klHeb(F.d)+', יום '+klWd(F.d-DAY)+' '+klDm(F.d-DAY)+' בערב, מ־'+tm(F.t)+'.':now<L.t?'לכתחילה עד '+fdt(L.t)+'. אומרים כשרואים את הלבנה.':'עכשיו אפשר בדיעבד, עד '+fdt(w.b)+'. אומרים כשרואים את הלבנה.';
+ b.hidden=!open&&!said;b.textContent=said?'✓ אמרתי (לחץ לביטול)':'אמרתי קידוש לבנה'}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-kld]'))return;const w=klCur();if(!w)return;log=Object.assign({},log,{[w.key]:{done:!(log[w.key]||{}).done}});try{localStorage.setItem('hlog',JSON.stringify(log))}catch(x){}render();save();klUi()});
 function klAt(t){for(let k=kOf(t)-1;k<=kOf(t)+1;k++){const w=klW(k);if(t<w.e&&t+DAY*1.5>w.s)return w}return null}
 function klN(t){const z=tzeit(t);for(let k=kOf(t)-1;k<=kOf(t);k++){const w=klW(k);const u=klLast(w).t;if(w.s<z+11*3600000&&w.b>z)return Object.assign({u,late:z>=u,from:Math.max(w.s,z)},w)}return null}
 function moladOn(t){const k=kOf(t+DAY);for(const kk of[k-1,k]){const m=moladK(kk);if(m>=t-2*3600000&&m<t+22*3600000)return m}return null}
@@ -611,7 +616,7 @@ function renderTop(){const k=key(today),l=log[k]||{};
  else{const n=up[0];const s=Math.round((n.t-LEAD(n.n)*DAY-today)/DAY);al.className='alert';al.innerHTML=icon(n.n,n.t)+'<p>החג הבא</p><h2></h2><p class="sub"></p>';al.querySelector('h2').textContent=n.n+' · '+hstr(n.t);al.querySelector('.sub').textContent='מתחילים ללמוד את הלכותיו בעוד '+s+' ימים, ב'+hstr(n.t-LEAD(n.n)*DAY)}
  {const kc=document.getElementById('klc');const now=Date.now();let w=null;for(let k=kOf(now)-1;k<=kOf(now)+1;k++){const x=klW(k);if(x.b>now){w=x;break}}
  if(!w||w.s-now>10*DAY){kc.hidden=true}else{const said=!!(log[w.key]||{}).done,open=now>=w.s,F=klFirst(w),L=klLast(w),nc=klCiv(now),late=now>=L.t,bN=now<=klDawn(nc)||now>=tzeit(nc),bD=klCiv(w.b),inN=now>=F.t&&(now<=klDawn(nc)||now>=tzeit(nc)),tn=klN(klCiv(now));kc.hidden=false;kc.className='alert'+(open&&!said&&tn?' now':'');
-  kc.innerHTML='<p>קידוש לבנה · חודש '+esc(w.name)+'</p><h2></h2><p class="sub"></p><button class="btn klb" id="klb" style="margin-top:12px"></button>';
+  kc.innerHTML='<p>קידוש לבנה · חודש '+esc(w.name)+'</p><h2></h2><p class="sub"></p><div class="sidb" style="margin-top:12px;flex-wrap:wrap"><button class="btn" type="button" data-pro="l">פתיחת הנוסח</button><button class="btn klb" id="klb"></button></div>';
   kc.querySelector('h2').textContent=said?'אמרת קידוש לבנה החודש':late?(bN?'עדיין אפשר לקדש, בדיעבד, עד '+tm(w.b):'הלילה בערב עדיין אפשר, בדיעבד'):now>=F.t?(inN?'עכשיו אפשר לקדש לבנה'+(L.t-now<12*3600000?', עד '+tm(L.t):''):tn?'הלילה אפשר לקדש לבנה':'אפשר לקדש לבנה'):F.d-DAY<=nc?'הלילה, מ־'+tm(F.t):F.d-2*DAY===nc?'מחר בערב':'עוד '+Math.round((F.d-DAY-nc)/DAY)+' ימים';
   const su=kc.querySelector('.sub');su.style.whiteSpace='pre-line';su.textContent='מתחילים: '+klHeb(F.d)+' · יום '+klWd(F.d-DAY)+' '+klDm(F.d-DAY)+' בערב, מ־'+tm(F.t)
    +'\nמסיימים לכתחילה: '+klHeb(L.d)+' · הלילה שבין יום '+klWd(L.d-DAY)+' '+klDm(L.d-DAY)+' ליום '+klWd(L.d)+' '+klDm(L.d)+', עד '+(L.dawn?'עלות השחר ':'')+tm(L.t)
@@ -700,7 +705,7 @@ const cnt=k=>{const x=log[k];if(!x||typeof x!=='object'||Array.isArray(x))return
 function setDay(k,f,v){const l=Object.assign({},log[k]);l[f]=v;log=Object.assign({},log,{[k]:l})}
 function commit(){try{localStorage.setItem('hlog',JSON.stringify(log))}catch(e){}render();save()}
 /* ===== תפילות לפי זמנים ===== */
-const PRN={s:'שחרית',m:'מנחה',a:'ערבית',b:'ברכת המזון'};
+const PRN={s:'שחרית',m:'מנחה',a:'ערבית',b:'ברכת המזון',l:'קידוש לבנה'};
 const dayNow=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
 function prWin(day){const Z=sun(day),g=n=>Z.find(z=>z[0]===n)[1],rise=g('הנץ'),set=g('שקיעה'),hr=(set-rise)/12,nx=sun(day+DAY).find(z=>z[0]==='עלות השחר')[1];
  return{s:{a:g('ציצית ותפילין'),b:g('חצות היום'),rise,pref:g('סוף זמן תפילה')},m:{a:rise+6.5*hr,b:set+hr/60*13.5,set},a:{a:set,b:nx,ch:g('חצות הלילה')}}}
@@ -720,6 +725,7 @@ const SD='Siddur Sefard, ';
 const SE='Siddur Edot HaMizrach, ';let NUS='sf';try{if(localStorage.getItem('nus')==='em')NUS='em'}catch(e){}
 const NUSN=()=>NUS==='em'?'עדות המזרח':'ספרד';
 const SDR={
+ l:{g:[{h:'קידוש לבנה',b:SD,s:[['Kiddush Levanah','קידוש לבנה']]}]},
  s:{g:[
   {h:'לפני התפילה',b:SD+'Upon Arising, ',s:[['Modeh Ani','מודה אני'],['Tallit','טלית','tl'],['Tefilin','תפילין','tf'],['Introductory Prayers','תפילה קודם התפילה'],['Upon Entering Synagogue','הליכה לבית הכנסת']]},
   {h:'שחרית',b:SD+'Weekday Shacharit, ',s:[['Morning Blessings','ברכות השחר'],['Blessings on Torah','ברכות התורה'],['Morning Prayer','תפילת השחר'],['Korbanot','קרבנות'],['@Tikkunei Zohar 17a','פתח אליהו','pe','Tikkunei_Zohar_-_Vocalized'],["B'raita d'Rabi Yishmael",'ברייתא דרבי ישמעאל'],['Hodu','הודו'],['Yishtabach','ישתבח'],['The Shema','קריאת שמע וברכותיה'],['Amidah','עמידה','ad'],['@Siddur Sefard, Shaking Lulav','נטילת לולב','lu'],['@Siddur Sefard, Rosh Chodesh, Hallel','הלל','hl'],['Tachanun','תחנון','tach'],['Avinu Malkeinu','אבינו מלכנו','am'],['For Monday & Thursday','לשני וחמישי','mt'],['Torah Reading','קריאת התורה','tr'],['Ashrei','אשרי'],['@Siddur Sefard, Rosh Chodesh, Mussaf','מוסף לראש חודש','mu'],['@Siddur Sefard, Holidays, Yom Tov Musaf Amidah','מוסף לחול המועד','muc'],['@Siddur Sefard, Sukkot, First Day & Chol HaMoed','הושענות','ho'],['@Siddur Sefard, Sukkot, Hoshana Rabba','הושענות להושענא רבה','hr'],['Beit Yaakov','בית יעקב','byk'],['Song of the Day','שיר של יום','sd'],['Barchi Nafshi','ברכי נפשי','rc'],["L'David Hashem",'לדוד ה׳','el'],['Kaveh','קוה'],['Aleinu','עלינו']]}]},
@@ -727,6 +733,7 @@ const SDR={
  b:{g:[{h:'ברכת המזון',b:SD,s:[['@Siddur Sefard, Birchat HaMazon, Birchat HaMazon','ברכת המזון','bh']]}]},
  a:{g:[{h:'ערבית',b:SD+'Weekday Maariv, ',s:[['The Shema','קריאת שמע וברכותיה'],['Amidah','עמידה'],['Motzaei Shabbat','ערבית למוצאי שבת','ms'],['Sefirat HaOmer','ספירת העומר','omer']]}]}};
 const SDRM={
+ l:{g:[{h:'קידוש לבנה',b:SE,s:[['Blessing of the Moon','ברכת הלבנה']]}]},
  s:{g:[
   {h:'לפני התפילה',b:SE+'Preparatory Prayers, ',s:[['Modeh Ani','מודה אני'],['Morning Blessings','ברכות השחר'],['Torah Blessings','ברכות התורה']]},
   {h:'שחרית',b:SE+'Weekday Shacharit, ',s:[['Order of Talit','סדר הטלית'],['Order of Tefillin','סדר התפילין'],['Petichat Eliyahu','פתיחת אליהו','pm'],['Morning Prayer','תפילת השחר'],['Incense Offering','פטום הקטורת','pm'],['Hodu','הודו'],["Pesukei D'Zimra",'פסוקי דזמרה'],['The Shema','קריאת שמע וברכותיה'],['Amida','עמידה','ad'],['Vidui','וידוי ותחנון','tach'],['Torah Reading','קריאת התורה','tr'],['Ashrei','אשרי'],['Uva LeSion','ובא לציון'],['Beit Yaakov','בית יעקב'],['Song of the Day','שיר של יום','sd'],['Kaveh','קוה'],['Alenu','עלינו']]}]},
@@ -778,7 +785,7 @@ function prCondBH(b,x){b=b.replace(/:$/,'').trim();const sb=x.dw===6;
  if(b==='בשבת אומר')return{on:sb};if(b==='בראש חודש')return{on:x.rc};if(b==='ביו"ט אומר')return{on:x.yt};
  if(b==='בראש השנה')return{on:x.rh};if(b==='בסוכות')return{on:x.sukA};
  if(b==='בחנוכה אומרים')return{on:x.chan};if(b==='בפורים אומרים')return{on:x.purim};return null}
-const prTitle=p=>(p==='b'?'':'תפילת ')+PRN[p]+' · נוסח '+NUSN();
+const prTitle=p=>(p==='b'||p==='l'?'':'תפילת ')+PRN[p]+' · נוסח '+NUSN();
 const EMP='(?:בקיץ|בחורף|בחנוכה|בפורים|בראש חדש|בראש חודש|בחוה["״]מ|בפסח|בשבועות|בראש השנה|בסוכות|בשמיני עצרת|אורח אומר|בסעודת)';
 const emSplit=v=>String(v).split(new RegExp('\\n{2,}|\\n(?='+EMP+'(?:\\s|:))')).flatMap(q=>{const m=q.match(/^(אורח אומר|בסעודת [^\n]{1,20})\n([\s\S]+)$/);return(m?[m[1],m[2]]:[q]).map(z=>z.replace(/\s*\n\s*/g,' ').trim())}).filter(Boolean);
 function emMinFilter(A,x){const o=[];
@@ -830,7 +837,7 @@ function tzMark(t,st){const T=t.split(/(\s+)/),W=T.map(w=>w.replace(/[\u0591-\u0
   pv=s;return r}).join('')}
 const tzmHtml=h=>h.replace(/\uE020/g,'<span class="tzm h">אוחזים בציציות</span>').replace(/\uE021/g,'<span class="tzm k">מנשקים</span>').replace(/\uE022/g,'<span class="tzm r">מניחים</span>');
 const mtTitle=(pd,p)=>{const z=prCtx(pd,p);return z.noT?'חצי קדיש':z.mt?'והוא רחום · שומר ישראל':'שומר ישראל'};
-function prDayNote(pd,p){const x=prCtx(pd,p),n=[],nx=p==='a'?pd+DAY:pd,dwn=new Date(nx).getUTCDay(),hy=holName(nx)||'',ytn=!/^חול המועד/.test(hy)&&/^(ראש השנה|יום כיפור|סוכות|שמיני עצרת|שמחת תורה|פסח|שבועות)/.test(hy);
+function prDayNote(pd,p){if(p==='l')return'';const x=prCtx(pd,p),n=[],nx=p==='a'?pd+DAY:pd,dwn=new Date(nx).getUTCDay(),hy=holName(nx)||'',ytn=!/^חול המועד/.test(hy)&&/^(ראש השנה|יום כיפור|סוכות|שמיני עצרת|שמחת תורה|פסח|שבועות)/.test(hy);
  if(dwn===6||ytn)n.push((dwn===6?'שבת':hy)+': הסידור כאן הוא לימות החול. תפילות '+(dwn===6?'השבת':'החג')+' עדיין לא נמצאות בו.');
  else{
  if(x.tb&&p==='s')n.push('תשעה באב: בשחרית לא מתעטפים בטלית ולא מניחים תפילין (מניחים במנחה). אחרי קריאת התורה אומרים קינות. אין תחנון ולמנצח.');
@@ -842,7 +849,8 @@ function prDayNote(pd,p){const x=prCtx(pd,p),n=[],nx=p==='a'?pd+DAY:pd,dwn=new D
  if(x.yh&&p!=='a')n.push(x.yh+': יש נוהגים שלא לומר תחנון ולמנצח. כאן מוצג התחנון, וכל אחד לפי מנהגו.')}
  return n.length?'<div class="prn">'+n.map(esc).join('<br>')+'</div>':''}
 /* סינון לפי היום בתוך קטע (נוסח ספרד). מחזיר מערך מחרוזות; \u0001G|כותרת|תגית ... \u0001E = קבוצה סגורה, \u0001S|ref|כותרת = סליחות, \u0001N|טקסט = הערה */
-function prPre(A,Li,x,P){const B=t=>bareT(String(t)).replace(/:$/,'').trim(),k=Li.k,c=Li.c,p=P.p,fi=(re,f=0)=>{for(let i=f;i<A.length;i++)if(re.test(B(A[i])))return i;return-1};
+function klPre(A){return A.flatMap(t=>{const b=bareT(t).replace(/:$/,'').trim();if(/^(קידוש|ברכת) ה?לבנה$/.test(b))return[];const q=t.match(/^(ואומרים שלש פעמים:)\s*(.+)$/);if(q)return['\u0001N|'+q[1],q[2]];const m=t.match(/^\(([^()]*ג"פ):?\)\s*/);if(m)return['\u0001N|'+m[1].replace('ג"פ','ג׳ פעמים')+':',t.slice(m[0].length)];if(!NIK.test(t)&&/ג"פ|פעמים|ישים פניו|יסתכל בלבנה/.test(b))return['\u0001N|'+t.replace(/ג"פ/g,'ג׳ פעמים')];return[t]})}
+function prPre(A,Li,x,P){if(P.p==='l')return klPre(A);const B=t=>bareT(String(t)).replace(/:$/,'').trim(),k=Li.k,c=Li.c,p=P.p,fi=(re,f=0)=>{for(let i=f;i<A.length;i++)if(re.test(B(A[i])))return i;return-1};
  if(c==='bh'&&p==='b'){const sb=x.dw===6;
   /* דיני שכחה: לפני "ובנה ירושלים", ורק מה שרלוונטי ליום */
   const Lf=fi(/^דיני שכחה/);if(Lf>=0){const seg=A.slice(Lf+1);A=A.slice(0,Lf);const pick=[];
@@ -920,7 +928,7 @@ function prPre(A,Li,x,P){const B=t=>bareT(String(t)).replace(/:$/,'').trim(),k=L
  return A}
 function prBuild(arr,Li,det){const P=det._pr,x=prCtx(P.pd,P.p),EM=Li.n==='em';
  let A=arr.map(v=>String(v).replace(/<[^>]+>/g,'').trim()).filter(Boolean);
- if(EM){A=A.flatMap(emSplit);if(Li.c==='ad'&&P.p==='m')A=emMinFilter(A,x)}else A=prPre(A,Li,x,P);
+ if(EM){A=P.p==='l'?klPre(A):A.flatMap(emSplit);if(Li.c==='ad'&&P.p==='m')A=emMinFilter(A,x)}else A=prPre(A,Li,x,P);
   if((Li.c==='tach'||Li.c==='tc2')&&!EM&&P.p==='m'){const k=A.findIndex(t=>/^הש"ץ אומר קדיש שלם/.test(bareT(t)));if(k>0)A=Li.c==='tach'?A.slice(0,k):A.slice(k)}
  if(EM&&Li.c==='omer'){const N=omerN(P.pd);let d=0,k=0;A=A.filter(t=>{const b=bareT(t);if(!NIK.test(t)&&/^[א-ת"]{1,4} (ניסן|אייר|סיון|סיוון)$/.test(b)){d++;k=0;return d===N}k++;return d===0||d===N||(d===49&&k>2)})}
  if(EM&&Li.k==='Song of the Day'){const DN=['ראשון','שני','שלישי','רביעי','חמישי','ששי','שבת'];let sec=null;const B=[];
@@ -1007,7 +1015,7 @@ function prRender(box,det,p){const O=(NUS==='em'?SDRM:SDR)[p];if(!O){box.innerHT
  const P=det._pr={L,mg:O.g.length>1,st:{},pd,p};det._pa={box,p};det.style.overflowAnchor='none';
  const tg=x=>x.c&&PRTAG[x.c]?'<span class="prtg">'+PRTAG[x.c]+(x.hid?' · לא לאמירה היום':'')+'</span>':'';
  let toc='',lg='';L.forEach(x=>{if(P.mg&&x.g!==lg){toc+='<div class="grp">'+esc(x.g)+'</div>';lg=x.g}toc+='<button type="button" data-prj="'+x.i+'"'+(x.off?' class="off"':'')+'>'+esc(x.t)+(x.c&&PRTAG[x.c]?'<span class="prtg">'+PRTAG[x.c]+'</span>':'')+'</button>'});
- box.innerHTML='<div class="nusr" role="group" aria-label="נוסח התפילה"><button type="button" data-nus="sf"'+(NUS==='sf'?' class="on"':'')+'>ספרד</button><button type="button" data-nus="em"'+(NUS==='em'?' class="on"':'')+'>עדות המזרח</button></div><div class="g">נוסח '+NUSN()+' · '+esc(hstr(pd))+' · מוצגים רק קטעים השייכים להיום · לחץ על ☰ בסרגל הצף לתוכן העניינים</div>'+(NUS==='em'?'':prDayNote(pd,p))+(SHV?'<div class="g shl"><span class="sn">אות</span> עם שווא נע מסומנת בצבע; שאר השוואים נחים (סימון אוטומטי)</div>':'')+'<div class="prtoc">'+toc+'</div>'+L.map(x=>'<section class="prs'+(x.off?' off':'')+(x.c==='pe'?' pe':'')+(x.c==='tach'?' col':'')+'" data-pri="'+x.i+'"><h3 class="prh"><span>'+esc(x.t)+'</span>'+tg(x)+'</h3><div class="prb prph"><div class="g">טוען…</div></div></section>').join('');
+ box.innerHTML='<div class="nusr" role="group" aria-label="נוסח התפילה"><button type="button" data-nus="sf"'+(NUS==='sf'?' class="on"':'')+'>ספרד</button><button type="button" data-nus="em"'+(NUS==='em'?' class="on"':'')+'>עדות המזרח</button></div><div class="g">נוסח '+NUSN()+' · '+esc(hstr(pd))+' · מוצגים רק קטעים השייכים להיום · לחץ על ☰ בסרגל הצף לתוכן העניינים</div>'+(NUS==='em'?'':prDayNote(pd,p))+(SHV?'<div class="g shl"><span class="sn">אות</span> עם שווא נע מסומנת בצבע; שאר השוואים נחים (סימון אוטומטי)</div>':'')+'<div class="prtoc">'+toc+'</div>'+(p==='l'?'<div class="prn" data-klt></div>':'')+L.map(x=>'<section class="prs'+(x.off?' off':'')+(x.c==='pe'?' pe':'')+(x.c==='tach'?' col':'')+'" data-pri="'+x.i+'"><h3 class="prh"><span>'+esc(x.t)+'</span>'+tg(x)+'</h3><div class="prb prph"><div class="g">טוען…</div></div></section>').join('')+(p==='l'?'<button class="btn" type="button" data-kld style="margin:18px 0 90px;width:100%"></button>':'');if(p==='l')klUi();
  if(P.io)P.io.disconnect();
  if('IntersectionObserver' in window){P.io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const sc=en.target;if(!sc.classList.contains('off')||sc.classList.contains('op'))prLoad(det,+sc.dataset.pri)}),{root:det,rootMargin:'400px 0px 1200px 0px'});box.querySelectorAll('.prs').forEach(x=>P.io.observe(x))}
  else prLoad(det,0);
@@ -1768,7 +1776,7 @@ async function saveBook(b){if(PF.run)return;const mcp=await window.claude?.use('
  for(let c=1;c<=b[1];c++){const ref=eng+' '+c;PF.msg='שומר באפליקציה את ספר '+esc(b[0])+' · פרק '+c+'/'+b[1];pfShow();
   try{const a=await sefaria(ref,'Miqra_according_to_the_Masorah');await commentary(ref);if(!(await libGet('ng:'+ref))){const g=await getNvGloss(ref,a.he).catch(()=>null);if(g)await libSet('ng:'+ref,g);else fails++}}catch(e){fails++}}
  PF.run=false;if(!fails){await libSet('saved2:book:'+b[2],{t:Date.now()});pfStatus()}else{PF.msg='<button class="btn pfb" type="button" data-book="'+esc(b[2])+'">להשלים את השמירה</button> <span>ספר '+esc(b[0])+': '+fails+' פרקים לא נשמרו במלואם</span>';pfShow()}}
-function prRefs(){const out=[],seen=new Set(),SX=NUS==='em'?SDRM:SDR;['s','m','a','b'].forEach(q=>(SX[q]&&SX[q].g||[]).forEach(g=>g.s.forEach(x=>{const ref=x[0][0]==='@'?x[0].slice(1):g.b+x[0],v=x[3]||'',k=ref+'|'+v;if(ref!=='menorah'&&!seen.has(k)){seen.add(k);out.push([ref,v])}})));return out}
+function prRefs(){const out=[],seen=new Set(),SX=NUS==='em'?SDRM:SDR;['s','m','a','b','l'].forEach(q=>(SX[q]&&SX[q].g||[]).forEach(g=>g.s.forEach(x=>{const ref=x[0][0]==='@'?x[0].slice(1):g.b+x[0],v=x[3]||'',k=ref+'|'+v;if(ref!=='menorah'&&!seen.has(k)){seen.add(k);out.push([ref,v])}})));return out}
 const SP={run:false};const SVK=()=>'saved:siddur'+(NUS==='em'?'em':'')+'1';
 function spShow(m){const e=document.getElementById('sps');if(e)e.innerHTML=m}
 async function spStatus(){if(SP.run)return;if(await libGet(SVK()))spShow('כל התפילות שמורות באפליקציה ✓ · נוסח '+NUSN());else spShow('<button class="btn spb" type="button">שמירת כל התפילות באפליקציה ('+NUSN()+')</button> <span>שחרית, מנחה וערבית, כדי שייטענו מהר ובלי חיבור</span>')}
@@ -1936,10 +1944,10 @@ document.getElementById('pf').onchange=async e=>{const f=e.target.files[0];e.tar
   const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const a=await assets.upload(blob);photos=Object.assign({},photos,{[upFor]:a.id});savePh();render();st.textContent='התמונה נשמרה'}catch(err){st.textContent='לא הצלחתי להעלות את התמונה'}};
 render();tick();const tickTimer=setInterval(tick,1000);
 /* קישורים ישירים מהווידג׳ט במסך הבית: #/tefila · #/shnayim · #/bhm */
-let GO='';function route(){const r=GO||(location.hash||'').replace(/^#\/?/,'');if(!['tefila','shnayim','bhm'].includes(r))return;
+let GO='';function route(){const r=GO||(location.hash||'').replace(/^#\/?/,'');if(!['tefila','shnayim','bhm','levana'].includes(r))return;
  document.querySelectorAll('details.ns[open]').forEach(d=>d.open=false);showTab('today');
  if(r==='shnayim'){if(vday!==today)goDay(today);const d=document.querySelector('#sd details[data-sk="sm"]');if(d){d.open=true}return}
- let p='b';if(r==='tefila'){const n=Date.now(),td=dayNow(),w=prWin(td);p=n<prWin(td-DAY).a.b?'a':n<w.s.b?'s':n<w.m.set?'m':'a'}
+ let p=r==='levana'?'l':'b';if(r==='tefila'){const n=Date.now(),td=dayNow(),w=prWin(td);p=n<prWin(td-DAY).a.b?'a':n<w.s.b?'s':n<w.m.set?'m':'a'}
  openReader({rd:'pr:'+p,title:prTitle(p)})}
 window.addEventListener('hashchange',route);setTimeout(route,0);
 /* כשהאפליקציה מוצגת בתוך דף קיצור, הדף אומר לה לאן להגיע */
