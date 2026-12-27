@@ -2,6 +2,6 @@ const S='lomed-shell-affec1a92f',D='lomed-data-1',CORE=["./", "manifest.webmanif
 self.addEventListener('install',e=>e.waitUntil(caches.open(S).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lomed-')&&x!==S&&x!==D).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
- const B=new URL('./',location.href).pathname;if(u.pathname.slice(B.length).startsWith('k30'))return;
+ const B=new URL('./',location.href).pathname;if(/^(k30|rec)(\/|$)/.test(u.pathname.slice(B.length)))return;
  if(r.mode==='navigate'){e.respondWith(caches.open(S).then(c=>c.match('./')).then(m=>m||fetch(r)));return}
  e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r)))});
