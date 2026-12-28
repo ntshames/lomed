@@ -364,18 +364,20 @@ html.rdo #asbar{display:flex}html.cso #asbar{bottom:calc(var(--csh,48vh) + 8px)}
 .prg .sdlrn .prp{color:var(--ink)}
 /* ===== לימוד הגות ===== */
 .hgh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px;font-family:Heebo}.hgh .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;font-size:16px;text-decoration:none;background:var(--gold);color:#fff}.hgh .cmb{min-height:40px;padding:8px 14px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.hgdn{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:8px;margin:0 0 12px;text-align:center;font-family:Heebo}.hgdn b{font:700 17px/1.3 Heebo}.hgdn .dnb{background:var(--card)}.hgdn .dnb:disabled{opacity:.3}
 .hgst{font:500 14px/1.6 Heebo}.hgst:empty{display:none}
 .hgm{max-width:600px;margin:0 auto 26px;padding-bottom:22px;border-bottom:1px solid var(--line);scroll-margin-top:90px}.hgm:last-child{border-bottom:0}
 .hgm header{display:flex;justify-content:space-between;align-items:center;font:500 13px Heebo;color:var(--soft);margin-bottom:6px}
 .hgr{appearance:none;border:0;background:none;color:var(--gold);font:600 14px Heebo;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 4px;cursor:pointer}
 .hgw{font:500 13px Heebo;color:var(--soft);margin-bottom:6px}
-.hgp{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--card);margin:0 0 10px;min-height:80px}.hgp img{display:block;width:100%;height:auto}.hgp.ok:not(.v) .hgp0{display:none}
+.hgp{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--card);margin:0 0 10px;min-height:80px}.hgp img,.hgp video{display:block;width:100%;height:auto}.hgp video{height:100%;background:#000}.hgp.ok:not(.v) .hgp0{display:none}
 .hgp0{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;font:500 14px Heebo;color:var(--soft);text-align:center;padding:12px}.hgp.ok .hgp0{display:none}
 .hgp .hgv{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center}.hgv svg{width:32px;height:32px}
 .hgd{font:500 13px Heebo}.hgp .hgd{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:4px 12px}
 details.hgd{margin:0 0 10px}details.hgd>summary{cursor:pointer;color:var(--soft);min-height:32px;font:500 14px Heebo}
 .nsx .hgt{white-space:pre-line;font:400 calc(20px*var(--fs,1))/1.75 "Noto Serif Hebrew","Times New Roman",serif;color:var(--ink);text-align:start;overflow-wrap:anywhere}.hgt a{color:var(--blue)}
 .hgx{display:block;font:600 15px Heebo;color:var(--blue);padding:10px 0;text-decoration:none}
+.xcq{text-align:center;margin:-6px 0}.xcq textarea{width:100%;font:16px monospace;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--sf);color:var(--ink);margin:6px 0}
 #lsc:not(.all) #ls .row:nth-child(n+4){display:none}#lsc.all #lsall{display:none}
 </style>
 <div dir="rtl">
@@ -391,6 +393,7 @@ details.hgd{margin:0 0 10px}details.hgd>summary{cursor:pointer;color:var(--soft)
   <section class="card prc" id="prc" hidden></section>
   <section class="card bmzc"><div class="bmzr" data-pro="b" role="button" tabindex="0"><span><b>ברכת המזון</b><small class="g">מתאימה את עצמה ליום: שבת, ראש חודש, חגים, חנוכה ופורים</small></span><span class="sch" aria-hidden="true">‹</span></div></section>
    <section class="card rsm" id="rsm" hidden></section>
+   <div class="xcq"><button class="lnk" type="button" id="xcq"></button><div id="xct" hidden><textarea id="xcv" rows="3" dir="ltr" aria-label="הדבקת הסימונים"></textarea><button class="btn" type="button" data-xc="v">הבאת הסימונים</button></div></div>
   <section class="card lrn">
    <div class="dnav"><button class="dnb" data-dn="-1" type="button" aria-label="היום הקודם"><span dir="ltr">›</span></button><label class="dtl"><b id="dlb">הלימוד של היום</b><small id="dsub"></small><input type="date" id="dpi" aria-label="בחירת תאריך"></label><button class="dnb" data-dn="1" type="button" aria-label="היום הבא"><span dir="ltr">‹</span></button></div>
    <div class="dmeta"><span class="g" id="lcnt"></span><button class="lnk" id="dtoday" type="button" hidden>חזרה להיום</button></div>
@@ -420,7 +423,7 @@ details.hgd{margin:0 0 10px}details.hgd>summary{cursor:pointer;color:var(--soft)
 <section class="card"><h2 class="ch">שיתוף והתקנה</h2><details class="hn"><summary>מצב שקט אוטומטי בתפילה</summary><div class="g" style="line-height:1.8">יוצרים פעם אחת אייקון במסך הבית. לחיצה אחת עליו מדליקה <b>נא לא להפריע</b> ופותחת את התפילה.<ol style="padding-inline-start:1.3em;margin:.4em 0"><li>פותחים באייפון את האפליקציה <b>קיצורים</b> ולוחצים על <b>+</b>.</li><li>נותנים לקיצור את השם <b>תפילה בשקט</b>.</li><li>מוסיפים את הפעולה <b>הגדרת מצב ריכוז</b>, ובוחרים <b>נא לא להפריע</b> ו<b>הפעלה</b>.</li><li>אם יש אצלכם פעולה של <b>מצב שקט</b>, מוסיפים גם אותה. אם אין, מדלגים.</li><li>מוסיפים את הפעולה <b>פתיחת כתובות URL</b>, ומדביקים בה:<br><span dir="ltr" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">https://claude.ai/artifact/AKiSAQWF8EJM996RiVvd1F</span></li><li>בתפריט של הקיצור בוחרים <b>הוספה למסך הבית</b>.</li></ol><br>כיבוי אוטומטי: בקיצורים ← <b>אוטומציה</b> ← <b>+</b> ← <b>אפליקציה</b> ← Claude ← <b>נסגרת</b> ← <b>הפעלה מיידית</b>, ובפעולה בוחרים לכבות את <b>נא לא להפריע</b>.</div></details><details class="hn"><summary>איך משתמשים באפליקציה אחרי שמישהו שיתף אותה איתי</summary><div class="g" style="line-height:1.7">קישור השיתוף פותח את האפליקציה עם העדכון האחרון. הסימונים, הסימניות וההתקדמות שלך נשמרים רק אצלך.<br>התורה, הנביאים, התהילים, המשנה, רש״י על התורה, תרגום אונקלוס, הסידורים (ספרד ועדות המזרח), הברטנורא ופירושי הנביאים (רש״י ומצודות) מובנים באפליקציה ונפתחים בלי שום חיבור. הטקסטים מאתר ספריא (Sefaria) ברישיון CC-BY-SA. פירושים נוספים (כמו הקהתי) וטקסטים אחרים נטענים דרך Bright Data, ולשם כך צריך חיבור בחשבון ה־Claude שלך:<br>1. ב־Claude: הגדרות ← מחברים (Connectors).<br>2. מוסיפים את Bright Data ומתחברים לחשבון.<br>3. פותחים את האפליקציה מחדש ומאשרים כשהיא מבקשת רשות להשתמש בחיבור.<br>בלי החיבור הכול עובד חוץ מהפירושים הנוספים.</div></details></section>
   <section class="card"><h2 class="ch">סידור</h2><div class="sidb"><button class="btn" type="button" data-pro="s">שחרית</button><button class="btn" type="button" data-pro="m">מנחה</button><button class="btn" type="button" data-pro="a">ערבית</button></div><div class="sidb" style="margin-top:8px"><button class="btn" type="button" data-pro="l">קידוש לבנה</button></div><div class="g pfs" id="sps" style="margin-top:8px"></div></section>
   <section class="card"><h2 class="ch">שמירת טקסטים באפליקציה</h2><div class="g pfs" id="pfs"></div></section>
-  <section class="card" id="xfer"><h2 class="ch">גרסה בלי אינטרנט</h2><div class="g" id="xfn" style="line-height:1.7">מעבירים את הסימונים, הסימניות וההתקדמות בין האפליקציה כאן לבין הגרסה שעובדת בלי אינטרנט.</div><div class="exp" style="margin-top:8px"><button class="btn" type="button" id="xfs">שמירת קובץ העברה</button> <button class="btn" type="button" id="xfl">טעינת קובץ העברה</button></div><p class="note" id="xfm" role="status"></p><input type="file" id="xff" accept=".json,application/json" hidden></section>
+  <section class="card" id="xfer"><h2 class="ch">גרסה בלי אינטרנט</h2><div class="g" id="xfn" style="line-height:1.7">מעבירים את הסימונים, הסימניות וההתקדמות בין האפליקציה כאן לבין הגרסה שעובדת בלי אינטרנט.</div><div class="exp" style="margin-top:8px"><button class="btn" type="button" data-xc="c">העתקת הסימונים</button> <button class="btn" type="button" data-xc="p">הדבקת הסימונים</button></div><p class="note">קובץ ההעברה כולל גם את הקהתי, פירושי המילים והתמונות:</p><div class="exp" style="margin-top:8px"><button class="btn" type="button" id="xfs">שמירת קובץ העברה</button> <button class="btn" type="button" id="xfl">טעינת קובץ העברה</button></div><p class="note" id="xfm" role="status"></p><input type="file" id="xff" accept=".json,application/json" hidden></section>
   <section class="card"><h2 class="ch">הסימונים שלי <span class="g" id="hlc"></span></h2><div id="hll"></div></section>
   <section class="card"><h2 class="ch">הסטטיסטיקה שלי</h2>
    <div class="streak"><span>רצף הלכות <b id="sh">0</b> ימים</span><span>רצף אמונה <b id="se">0</b> ימים</span><span>החודש <b id="mm">0</b> ימי לימוד</span></div>
@@ -1679,8 +1682,9 @@ async function hgBD(url){const mcp=await window.claude?.use('mcp');if(!mcp)throw
   if(!p||typeof p!=='object'||typeof p.content!=='string'){const x=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join(''),b=x.indexOf('_BEGIN=====');p=JSON.parse((b>=0?x.slice(x.indexOf('\n',b)+1,x.lastIndexOf('=====UNTRUSTED')):x).replace(/\n/g,' '))}
   out+=p.content;if(!(p.next&&p.next.snapshot_id))break;inp={url,format:'html',snapshot_id:p.next.snapshot_id,start:p.next.start}}
  return out}
+async function hgJina(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{if(navigator.onLine===false)throw{code:'offline'};const r=await fetch('https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html','X-No-Cache':'true'},signal:c.signal});if(!r.ok)throw{code:'http',st:r.status};return await r.text()}finally{clearTimeout(t)}}
 async function hgPage(before){const u='https://t.me/s/'+HGC+(before?'?before='+before:'');let h='',er=null;
- for(const f of[hgApify,hgBD]){try{h=await f(u);if(/data-post=/.test(h)||before)break}catch(e){if(!er||!connErr(e))er=e}}
+ for(const f of window.__OFF?[hgJina]:[hgApify,hgBD]){try{h=await f(u);if(/data-post=/.test(h)||before)break}catch(e){if(!er||!connErr(e))er=e}}
  if(!h)throw er||{code:'empty'};return hgParse(h)}
 const hgBg=e=>{const m=((e&&e.getAttribute('style'))||'').match(/background-image:\s*url\(['"]?(https:\/\/[^'")]+)/);return m?m[1]:''};
 /* הטקסט נקרא כנתונים בלבד: בונים מחדש רק עיצוב בסיסי וקישורים */
@@ -1694,7 +1698,7 @@ function hgParse(h){const D=new DOMParser().parseFromString(h,'text/html'),out=[
   w.querySelectorAll('.tgme_widget_message_reply').forEach(x=>x.remove());const m={i,d:tm.getAttribute('datetime')};
   const md=[];w.querySelectorAll('.tgme_widget_message_photo_wrap,.tgme_widget_message_video_player,.tgme_widget_message_roundvideo_player').forEach(x=>{const vi=!x.classList.contains('tgme_widget_message_photo_wrap');
    if(!vi){const u=hgBg(x),ph=x.querySelector('.tgme_widget_message_photo'),r=((ph&&ph.getAttribute('style'))||'').match(/padding-top:\s*([\d.]+)%/);if(u)md.push({u,r:r?+r[1]:0})}
-   else{const u=hgBg(x.querySelector('[class*=video_thumb]')),wr=x.querySelector('.tgme_widget_message_video_wrap'),r=((wr&&wr.getAttribute('style'))||'').match(/padding-top:\s*([\d.]+)%/),du=x.querySelector('time');md.push({v:1,u,r:r?+r[1]:0,l:du?du.textContent.trim():''})}});
+   else{const u=hgBg(x.querySelector('[class*=video_thumb]')),wr=x.querySelector('.tgme_widget_message_video_wrap'),r=((wr&&wr.getAttribute('style'))||'').match(/padding-top:\s*([\d.]+)%/),du=x.querySelector('time'),vs=x.querySelector('video[src]'),sv=vs?vs.getAttribute('src'):'';md.push({v:1,s:window.__OFF&&/^https:\/\//.test(sv)?sv:undefined,u,r:r?+r[1]:0,l:du?du.textContent.trim():''})}});
   if(md.length)m.p=md;const tx=[...w.querySelectorAll('.js-message_text')].pop();if(tx)m.h=hgTxt(tx).trim().replace(/[ \t]*\n[ \t]*/g,'\n').replace(/\n{3,}/g,'\n\n');
   const x=[],T=s=>{const e=w.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
   if(w.querySelector('.tgme_widget_message_voice_player,audio'))x.push('🎙 הודעה קולית');
@@ -1708,12 +1712,13 @@ function hgParse(h){const D=new DOMParser().parseFromString(h,'text/html'),out=[
 /* מביא את כל ההודעות של יום אחד, עמוד אחרי עמוד */
 async function hgLoad(k,on){const had=HG.f[k]||0;let bf=0;
  const later=Object.values(HG.m).filter(m=>hgDay(m.d)>k).map(m=>m.i);if(later.length&&k!==key(today))bf=Math.min(...later);
- for(let n=0;n<10;n++){const P=await hgPage(bf);if(!P.length)break;P.forEach(m=>{HG.m[m.i]=m});hgStore();if(on)on();
+ for(let n=0;n<10;n++){const P=await hgPage(bf);if(!P.length){if(bf){const a=Object.values(HG.m).sort((x,y)=>x.i-y.i)[0];if(a&&a.i>=bf)HG.s=hgDay(a.d)}break}P.forEach(m=>{HG.m[m.i]=m});hgStore();if(on)on();
   const lo=P[0];if(hgDay(lo.d)<k||lo.i<=1||(had&&lo.i<=had))break;if(bf&&lo.i>=bf)break;bf=lo.i}
  const L=hgOf(k);HG.f[k]=L.length?L[L.length-1].i:0;if(k===key(today))HG.t=Date.now();else HG.f['x'+k]=1;hgStore()}
 /* תמונה */
 const hgPk=(m,n)=>m.i+':'+n;
 function hgImg(m,n){const id=hgPk(m,n);if(!HGI.has(id))HGI.set(id,(async()=>{const o=await hgTx('readonly',s=>s.get(id));if(o)return o;const u=m.p[n].u;if(!u)throw{code:'nourl'};
+  if(window.__OFF){const r=await fetch(u);if(!r.ok)throw{code:'http'};const bl=await r.blob();if(!/^image\//.test(bl.type))throw{code:'img'};hgTx('readwrite',s=>s.put(bl,id));return bl}
   let b='';try{b=await hgApify(u)}catch(e){if(e.code!=='parse')throw e;b=await hgApify('https://images.weserv.nl/?w=900&output=jpg&q=78&url='+encodeURIComponent(u))}
   const a=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),ty=a[0]===0xff?'image/jpeg':a[0]===0x89?'image/png':a[0]===0x52?'image/webp':'';if(!ty)throw{code:'img'};const bl=new Blob([a],{type:ty});hgTx('readwrite',s=>s.put(bl,id));return bl})().catch(e=>{HGI.delete(id);throw e}));return HGI.get(id)}
 let hgRun=0;const hgQ=[];function hgPumpI(){while(hgRun<3&&hgQ.length){const f=hgQ.shift();hgRun++;f().finally(()=>{hgRun--;hgPumpI()})}}
@@ -1724,7 +1729,7 @@ const hgT=iso=>new Date(iso).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'
 const HGPL='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
 function hgArt(m){const S=hgSay(m);return'<article class="hgm" data-id="'+m.i+'"><header><time>'+hgT(m.d)+'</time><button type="button" class="hgr" data-hgr="'+m.i+'" aria-label="הקראה מכאן">'+HGPL+'<span>הקראה מכאן</span></button></header>'+(m.w?'<div class="hgw">הועבר מ'+esc(m.w)+'</div>':'')
  +(m.p||[]).map((p,n)=>{const st=p.r?' style="aspect-ratio:100/'+Math.min(200,Math.max(30,p.r))+'"':'';
-  return p.v?'<a class="hgp v" data-n="'+n+'"'+st+' href="'+HGU+'/'+m.i+'" target="_blank" rel="noopener"><span class="hgp0"></span><span class="hgv">'+HGPL+'</span><span class="hgd">'+esc((p.l?p.l+' · ':'')+'צפייה בטלגרם')+'</span></a>':'<div class="hgp" data-n="'+n+'"'+st+'><span class="hgp0">טוען תמונה…</span></div>'+hgTr(S,m,n)}).join('')
+  return p.v&&p.s?'<div class="hgp ok"'+st+'><video controls playsinline preload="none" src="'+esc(p.s)+'"'+(p.u?' poster="'+esc(p.u)+'"':'')+'></video></div><a class="hgx" href="'+HGU+'/'+m.i+'" target="_blank" rel="noopener">צפייה בטלגרם</a>':p.v?'<a class="hgp v" data-n="'+n+'"'+st+' href="'+HGU+'/'+m.i+'" target="_blank" rel="noopener"><span class="hgp0"></span><span class="hgv">'+HGPL+'</span><span class="hgd">'+esc((p.l?p.l+' · ':'')+'צפייה בטלגרם')+'</span></a>':'<div class="hgp" data-n="'+n+'"'+st+'><span class="hgp0">טוען תמונה…</span></div>'+hgTr(S,m,n)}).join('')
  +(m.h?'<div class="hgt hgc" data-k="c">'+m.h+'</div>':'')+(m.x||[]).map(x=>'<a class="hgx" href="'+HGU+'/'+m.i+'" target="_blank" rel="noopener">'+esc(x)+'</a>').join('')+(m.l?'<a class="hgx" href="'+esc(m.l[0])+'" target="_blank" rel="noopener">🔗 '+esc(m.l[1])+'</a>':'')+'</article>'}
 const hgTr=(S,m,n)=>S&&S['p'+n]?'<details class="hgd"><summary>הטקסט שבתמונה</summary><div class="hgt" data-k="p'+n+'">'+esc(S['p'+n])+'</div></details>':'';
 const hgSay=m=>HGM.get(m.i)||null;
@@ -1732,30 +1737,34 @@ async function hgSayLoad(k){const v=await libGet('hgs:'+k);if(v&&typeof v==='obj
 function hgSaySave(k){const o={};hgOf(k).forEach(m=>{const s=HGM.get(m.i);if(s&&!s.no)o[m.i]=s});libSet('hgs:'+k,o)}
 function hgDraw(d){const box=d.querySelector('.nsx'),L=hgOf(d._hg),ls=box.querySelector('.hgls');if(!ls)return;const have=new Set([...ls.children].map(e=>+e.dataset.id));
  let nx=null;for(let i=L.length-1;i>=0;i--){const m=L[i];let e=have.has(m.i)?ls.querySelector('[data-id="'+m.i+'"]'):null;if(!e){const t=document.createElement('div');t.innerHTML=hgArt(m);e=t.firstChild;ls.insertBefore(e,nx);hgWire(d,e,m)}nx=e}
- const sm=d.querySelector('summary .hgn');if(sm)sm.textContent=L.length?L.length+' הודעות':'';hgNote(d)}
+ const sm=d.querySelector('summary .hgn');if(sm)sm.textContent=L.length?L.length+' הודעות':'';hgNote(d);hgNav(d)}
 function hgWire(d,e,m){if(!d._hgo)d._hgo=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!x.target.dataset.st){const a=x.target.closest('.hgm'),mm=a&&HG.m[a.dataset.id];if(mm)hgShow(x.target,mm,+x.target.dataset.n)}}),{root:d,rootMargin:'1200px 0px'});
- e.querySelectorAll('.hgp').forEach(p=>{if(m.p[+p.dataset.n].u)d._hgo.observe(p)});hgSays(e,m)}
+ e.querySelectorAll('.hgp[data-n]').forEach(p=>{if(m.p[+p.dataset.n].u)d._hgo.observe(p)});hgSays(e,m)}
 function hgSays(e,m){const S=hgSay(m);if(!S)return;const c=e.querySelector('.hgc');if(c&&S.c)c.dataset.say=S.c;(m.p||[]).forEach((p,n)=>{if(!S['p'+n]||e.querySelector('[data-k="p'+n+'"]'))return;const pe=e.querySelector('.hgp[data-n="'+n+'"]');if(pe)pe.insertAdjacentHTML('afterend',hgTr(S,m,n))})}
+function hgNav(d){const n=d.querySelector('.hgdn');if(!n)return;const t=Date.parse(d._hg);n.querySelector('b').textContent=t===today?'היום · '+hgWd(d._hg):t===today-DAY?'אתמול · '+hgWd(d._hg):hgWd(d._hg);n.querySelector('[data-hgd="1"]').disabled=t>=today;n.querySelector('[data-hgd="-1"]').disabled=!!(HG.s&&d._hg<=HG.s)}
+function hgGo(d,dl){const t=Date.parse(d._hg)+dl*DAY,k=key(t);if(t>today){pinToast('זה היום האחרון');return}if(dl<0&&HG.s&&d._hg<=HG.s){pinToast('אלה ההודעות הראשונות בקבוצה');return}if(TT.on&&TT.d===d)ttsEnd();d._hgNf=1;d._hgs=0;hgRender(d,d.querySelector('.nsx'),k);d.scrollTop=0;d.classList.remove('hh')}
+{let sx=0,sy=0,d=null;document.addEventListener('touchstart',e=>{d=null;const o=document.querySelector('details.ns[open]');if(!o||!o._hg||e.touches.length!==1||e.target.closest('video,#rdbar,#asbar,#ttsbar'))return;const p=e.touches[0];if(p.clientX<34||p.clientX>innerWidth-34)return;d=o;sx=p.clientX;sy=p.clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(!d)return;const o=d,p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;d=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&!String(getSelection()||''))hgGo(o,dx>0?1:-1)},{passive:true})}
+document.addEventListener('toggle',e=>{const d=e.target;if(d._hg&&!d.open)d._hgNf=0},true);
 function hgNote(d,t){const n=d.querySelector('.hgst');if(n)n.innerHTML=t!=null?t:d._hgNo||''}
 const hgWd=k=>'יום '+new Date(k).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(/^יום /,'');
 async function hgRender(det,box,k){det.dataset.nobm='1';const tk=key(today);
- if(window.__OFF){box.innerHTML='<div class="hgh"><a class="btn" href="'+HGU+'" target="_blank" rel="noopener">פתיחת הקבוצה בטלגרם</a></div><p class="g" style="line-height:1.7">ההודעות, התמונות וההקראה נמצאות באפליקציה שבתוך Claude, וצריך בשבילן אינטרנט.</p>';return}
- const sh=det._hgSh&&det._hgSk===k?det._hgSh:k;det._hg=sh;det._hgSk=k;det._hgNo='';
- box.innerHTML='<div class="hgh"><button type="button" class="btn" data-hgr="0">'+HGPL+' הקראת הכול</button><button type="button" class="cmb" data-hgu>עדכון</button><a class="cmb" href="'+HGU+'" target="_blank" rel="noopener">פתיחה בטלגרם</a></div><div class="g hgst" role="status"></div><div class="hgls"></div><div class="hgh"><a class="cmb" href="'+HGU+'" target="_blank" rel="noopener">לקבוצה בטלגרם</a></div>';
+ const sh=det._hgSh&&det._hgSk===k&&!det._hgNf?det._hgSh:k;det._hg=sh;det._hgSk=k;det._hgNo='';
+ box.innerHTML='<div class="hgdn"><button class="dnb" data-hgd="-1" type="button" aria-label="היום הקודם"><span dir="ltr">›</span></button><b></b><button class="dnb" data-hgd="1" type="button" aria-label="היום הבא"><span dir="ltr">‹</span></button></div><div class="hgh"><button type="button" class="btn" data-hgr="0">'+HGPL+' הקראת הכול</button><button type="button" class="cmb" data-hgu>עדכון</button><a class="cmb" href="'+HGU+'" target="_blank" rel="noopener">פתיחה בטלגרם</a></div><div class="g hgst" role="status"></div><div class="hgls"></div><div class="hgh"><a class="cmb" href="'+HGU+'" target="_blank" rel="noopener">לקבוצה בטלגרם</a></div>';
  await hgSayLoad(sh);hgDraw(det);
  if(k>tk){hgNote(det,'ההודעות יופיעו כאן ביום עצמו.');return}
  if(k===tk?Date.now()-HG.t>12e4||!hgOf(sh).length:!HG.f['x'+k])await hgSync(det,k)}
-async function hgSync(det,k){if(det._hgb)return;det._hgb=true;hgNote(det,'מביא את ההודעות…');
- try{await hgLoad(k,()=>{if(det._hg===k)hgDraw(det),hgNote(det,'מביא את ההודעות…')});det._hgNo='';
-  if(!hgOf(k).length){const z=Object.values(HG.m).map(m=>hgDay(m.d)).filter(x=>x<k).sort().pop();if(k===key(today)&&z){await hgLoad(z);await hgSayLoad(z);det._hg=det._hgSh=z;det._hgNo='היום עוד לא נשלחו הודעות. אלה ההודעות של '+esc(hgWd(z))+'.'}else det._hgNo='ביום הזה לא נשלחו הודעות.'}
+async function hgSync(det,k){if(det._hgb===k)return;det._hgb=k;const live=()=>det._hgSk===k&&det._hgb===k;hgNote(det,'מביא את ההודעות…');
+ try{await hgLoad(k,()=>{if(live()&&det._hg===k){hgDraw(det);hgNote(det,'מביא את ההודעות…')}});if(!live())return;det._hgNo='';
+  if(!hgOf(k).length){const z=det._hgNf?'':Object.values(HG.m).map(m=>hgDay(m.d)).filter(x=>x<k).sort().pop();if(k===key(today)&&z){await hgLoad(z);await hgSayLoad(z);if(!live())return;det._hg=det._hgSh=z;det._hgNo='היום עוד לא נשלחו הודעות. אלה ההודעות של '+esc(hgWd(z))+'.'}else det._hgNo=k===key(today)?'היום עוד לא נשלחו הודעות.':'ביום הזה לא נשלחו הודעות.'}
   else if(det._hg!==k){det._hg=k;det._hgSh='';const ls=det.querySelector('.hgls');if(ls)ls.innerHTML=''}
-  await hgSayLoad(det._hg);hgDraw(det);hgPrune()}
- catch(e){det._hgNo='';hgNote(det,(connErr(e)?'כדי להביא את ההודעות צריך את החיבור Apify או Bright Data ב־Claude: הגדרות ← מחברים.':e&&/not_granted|denied/.test(e.code||'')?'כדי להביא את ההודעות צריך לאשר לאפליקציה להשתמש בחיבור Apify.':'לא הצלחתי להביא את ההודעות.')+' <button type="button" class="cmb" data-hgu>נסה שוב</button>')}
- det._hgb=false}
+  await hgSayLoad(det._hg);if(!live())return;hgDraw(det);hgPrune()}
+ catch(e){if(live()){det._hgNo='';hgNote(det,(navigator.onLine===false||e&&e.code==='offline'?'אין אינטרנט. מוצגות ההודעות שכבר נשמרו.':connErr(e)?'כדי להביא את ההודעות צריך את החיבור Apify או Bright Data ב־Claude: הגדרות ← מחברים.':e&&/not_granted|denied/.test(e.code||'')?'כדי להביא את ההודעות צריך לאשר לאפליקציה להשתמש בחיבור Apify.':'לא הצלחתי להביא את ההודעות.')+' <button type="button" class="cmb" data-hgu>נסה שוב</button>')}}
+ finally{if(det._hgb===k)det._hgb=null}}
 /* הכנת הקראה: Claude קורא את הכתוב בתמונות ומנקד, כדי שהקול יקרא נכון */
 const hgIdx=d=>{const A=[...d.querySelectorAll('.hgm')];if(TT.on&&TT.d===d&&TT.B.length){const a=TT.B[Math.min(TT.i,TT.B.length-1)].closest('.hgm');return Math.max(0,A.indexOf(a))}return d._hgs||0};
 const hgHeb=h=>/[א-ת]/.test(h||'');
-function hgReady(d,a){const m=HG.m[a.dataset.id];if(!m)return true;if(hgSay(m)||d._hgno)return true;return!(m.p||[]).some(p=>!p.v)&&!hgHeb(m.h)}
+function hgReady(d,a){const m=HG.m[a.dataset.id];if(!m)return true;if(hgSay(m)||d._hgno||window.__OFF)return true;return!(m.p||[]).some(p=>!p.v)&&!hgHeb(m.h)}
 function hgBlocks(d){const A=[...d.querySelectorAll('.hgm')],o=[];for(let i=TT.on&&TT.d===d&&TT.B.length?0:hgIdx(d);i<A.length;i++){if(!hgReady(d,A[i])){if(i<hgIdx(d))continue;break}o.push(...[...A[i].querySelectorAll('.hgt')].filter(x=>hgHeb(x.textContent)))}return o}
 function hgMore(d){const els=hgBlocks(d);if(els.length){const k=TT.B.length?els.indexOf(TT.B[TT.B.length-1]):-1;if(!TT.B.length||(k>=0&&k<els.length-1)){TT.B=els;TT.i=k+1;TT.j=0;TT.o=0;TT.pos=-1;TT.w=0;return 1}}
  const A=[...d.querySelectorAll('.hgm')];if(!A.slice(hgIdx(d)).some(a=>!hgReady(d,a)))return 0;hgPrep(d);if(TT.w++<90)return 2;pinToast('ההכנה להקראה נעצרה. נסה שוב.');return 0}
@@ -1776,10 +1785,11 @@ function hgStart(d,id){if(TT.on)ttsEnd();const A=[...d.querySelectorAll('.hgm')]
  let i=0;if(id>0)i=A.findIndex(a=>+a.dataset.id===id);else if(id==null){const hd=d.querySelector('summary'),tp=d.getBoundingClientRect().top+(hd?hd.offsetHeight:0);i=A.findIndex(a=>a.getBoundingClientRect().bottom>tp+30)}
  d._hgs=Math.max(0,i);d._hgno=0;for(const[q,s]of HGM)if(s.no)HGM.delete(q);
  TT.eng=(('speechSynthesis' in window)&&window.SpeechSynthesisUtterance)?'b':(TTSA&&!TT.off?'c':'');if(!TT.eng){pinToast('אין במכשיר הזה אפשרות הקראה');return}
- try{asStop()}catch(_){}Object.assign(TT,{d,B:[],i:0,j:0,o:0,pos:-1,cur:null,on:true,ps:false,w:0});const rd=hgReady(d,A[d._hgs]);ttsUI();ttsRun();
+ try{asStop()}catch(_){}Object.assign(TT,{d,B:[],i:0,j:0,o:0,pos:-1,cur:null,on:true,ps:false,w:0});if(window.__OFF&&!hgBlocks(d).length){ttsEnd();pinToast('ההודעות מכאן הן תמונות. הקראת תמונות עובדת באפליקציה שב־Claude');return}const rd=hgReady(d,A[d._hgs]);ttsUI();ttsRun();
  if(!rd){pinToast('מכין את ההקראה, כמה שניות…');if(TT.eng==='b'){const u=new SpeechSynthesisUtterance('רֶגַע, מֵכִין אֶת הַהַקְרָאָה.');u.lang='he-IL';const v=ttsVoice();if(v)u.voice=v;u.rate=TT.rate;speechSynthesis.speak(u)}A[d._hgs].scrollIntoView({block:'start',behavior:'smooth'})}
  clearInterval(d._hgiv);d._hgiv=setInterval(()=>{if(!TT.on||TT.d!==d){clearInterval(d._hgiv);return}if(!TT.ps)hgPrep(d)},4000)}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-hgr]');if(b){const d=b.closest('details.ns');if(d)hgStart(d,+b.dataset.hgr);return}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-hgd]');if(b){const d=b.closest('details.ns');if(d)hgGo(d,+b.dataset.hgd);return}
+ b=e.target.closest('[data-hgr]');if(b){const d=b.closest('details.ns');if(d)hgStart(d,+b.dataset.hgr);return}
  b=e.target.closest('[data-hgu]');if(b){const d=b.closest('details.ns');if(d)hgSync(d,d._hgSk);return}
  b=e.target.closest('[data-hgp]');if(b){const p=b.closest('.hgp'),a=p.closest('.hgm'),m=HG.m[a.dataset.id];p.querySelector('.hgp0').textContent='טוען תמונה…';if(m)hgShow(p,m,+p.dataset.n)}});
 /* ===== גלילה אוטומטית ===== */
@@ -2117,15 +2127,29 @@ document.getElementById('xfs').onclick=async()=>{const b=document.getElementById
  const dl=await window.claude?.use('downloads');if(!dl){XF('השמירה לא זמינה כאן');return}
  await dl.save({filename:'lomed-halachot.json',data:JSON.stringify(d)});XF('הקובץ נשמר. עכשיו טוענים אותו בצד השני.')}catch(e){XF('הקובץ לא נשמר')}finally{b.disabled=false}};
 document.getElementById('xfl').onclick=()=>document.getElementById('xff').click();
-document.getElementById('xff').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(x){}
- if(!d||d.app!=='lomed-halachot'||typeof d.log!=='object'){XF('זה לא קובץ העברה של האפליקציה');return}XF('טוען…');
- const L=Object.assign({},log);for(const k in d.log||{}){const a=L[k],b=d.log[k];if(/^\d{4}-\d\d?-\d\d?$/.test(k)&&a&&b&&typeof a==='object'){const o=Object.assign({},a);for(const q in b)o[q]=o[q]||b[q];L[k]=o}else L[k]=b}log=L;
+document.getElementById('xff').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(x){}await xfIn(d)};
+async function xfIn(d){
+ if(!d||d.app!=='lomed-halachot'||typeof d.log!=='object'){XF('זה לא קובץ העברה של האפליקציה');return false}XF('טוען…');
+ const L=Object.assign({},log);for(const k in d.log||{}){const a=L[k],b=d.log[k];if(/^\d{4}-\d\d?-\d\d?$/.test(k)&&a&&b&&typeof a==='object'){const o=Object.assign({},a);for(const q in b)o[q]=o[q]||b[q];L[k]=o}else if((k==='nv'||k==='ks')&&a&&b&&a.i>b.i)continue;else L[k]=b}log=L;
  for(const[s,n]of[[RS,d.rs],[LP,d.lp]])for(const q in n||{})if(!s[q]||!(s[q].t>=n[q].t))s[q]=n[q];
  {const ids=new Set(HL.map(h=>h.id));HL=HL.concat((Array.isArray(d.hl)?d.hl:[]).filter(h=>h&&!ids.has(h.id)))}
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}};put('hlog',log);put('pn',RS);put('lp',LP);put('hl',HL);
- let n=0;if(window.__OFF){for(const k in d.lib||{}){if(/^(gl|ng|hy|mcc2:kh):/.test(k)){await libSet(k,d.lib[k]);n++}}
+ let n=0;if(window.__OFF){for(const k in d.lib||{}){if(/^(gl|ng|hy|mcc2:kh|hgs):/.test(k)){await libSet(k,d.lib[k]);n++}}
   if(d.photo)await window.__OFFPH(d.photo,PHOTO);if(d.pref&&d.pref.fs>=.7&&d.pref.fs<=3){FS=d.pref.fs;document.documentElement.style.setProperty('--fs',FS);FST=Date.now();if(d.pref.nus==='sf'||d.pref.nus==='em')NUS=d.pref.nus;prefLoc();prefDb()}HY.st=''}
- save();rsSaveDb();try{lpDb()}catch(x){}try{hlSave()}catch(x){}hlList();render();XF('נטען ✓ הסימונים, הסימניות וההתקדמות נמצאים כאן.')};
+ save();rsSaveDb();try{lpDb()}catch(x){}try{hlSave()}catch(x){}hlList();render();XF('נטען ✓ הסימונים, הסימניות וההתקדמות נמצאים כאן.');return true}
+/* העברה מהירה: העתקה כאן, הדבקה בצד השני */
+const XCP='LOMED1:';
+function xcStr(){const lib={};for(const k in LIB)if(/^hgs:/.test(k)&&k.slice(4)>=key(today-2*DAY))lib[k]=LIB[k];try{for(let i=0;i<3;i++){const k='hgs:'+key(today-i*DAY),v=localStorage.getItem('lb:'+k);if(v&&!lib[k])lib[k]=JSON.parse(v)}}catch(e){}
+ const b=new TextEncoder().encode(JSON.stringify({app:'lomed-halachot',v:1,t:Date.now(),log,rs:RS,lp:LP,hl:HL,lib}));let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return XCP+btoa(o)}
+async function xcIn(t){let d;try{t=String(t).replace(/\s+/g,'');const i=t.indexOf(XCP);if(i>=0)d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(i+XCP.length)),c=>c.charCodeAt(0))))}catch(e){}
+ if(!d){pinToast('אין כאן סימונים. קודם לוחצים על העתקה באפליקציה השנייה');return}if(await xfIn(d)){document.getElementById('xct').hidden=true;document.getElementById('xcv').value='';pinToast('✓ הסימונים כאן')}}
+const xcBox=()=>{const x=document.getElementById('xct');x.hidden=false;document.querySelector('.bnav button')?.click();x.scrollIntoView({block:'center'});document.getElementById('xcv').focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-xc],#xcq');if(!b)return;const a=b.id==='xcq'?(window.__OFF?'p':'c'):b.dataset.xc;
+ if(a==='v'){xcIn(document.getElementById('xcv').value);return}
+ if(a==='c'){const t=xcStr();const ok=()=>pinToast(window.__OFF?'הועתק ✓':'הועתק ✓ עכשיו פותחים את האפליקציה שבמסך הבית ולוחצים על הדבקה');const old=()=>{const x=document.getElementById('xcv');document.getElementById('xct').hidden=false;x.value=t;x.focus();x.select();let r=false;try{r=document.execCommand('copy')}catch(_){}if(r){document.getElementById('xct').hidden=true;x.value='';ok()}else pinToast('מעתיקים את הטקסט שבתיבה')};
+  try{navigator.clipboard.writeText(t).then(ok,old)}catch(_){old()}return}
+ try{navigator.clipboard.readText().then(xcIn,xcBox)}catch(_){xcBox()}});
+document.getElementById('xcq').textContent=window.__OFF?'הדבקת הסימונים מ־Claude':'העתקת הסימונים לאפליקציה שבמסך הבית';
 document.getElementById('famics').onclick=async()=>{const n=document.getElementById('famn');const r=famIcs();if(!r.i){n.textContent='אין תאריכים להוסיף';return}try{const dl=await window.claude?.use('downloads');if(!dl){n.textContent='ההורדה לא זמינה כאן';return}await dl.save({filename:'family-dates.ics',data:r.txt});n.textContent='נשמר. פתח את הקובץ באייפון ובחר "הוסף הכל"'}catch(e){n.textContent='הקובץ לא נשמר'}};
 document.getElementById('ics').onclick=async()=>{const n=document.getElementById('icsn');
  const ev=hols(today,365*5);const f=t=>key(t).replace(/-/g,'');
@@ -2157,6 +2181,13 @@ let busy=false;async function run(){if(busy)return;if(!('caches' in window)||!na
  else box.hidden=true}
  catch(e){say('השמירה נקטעה. מה שכבר נשמר, נשאר.',null,'המשך שמירה')}finally{busy=false}}
 run();window.addEventListener('online',run);
+/* גרסה חדשה נכנסת לבד: בודקים בכל חזרה לאפליקציה, ומרעננים כשלא באמצע לימוד */
+if(navigator.serviceWorker){const SW=navigator.serviceWorker;let had=!!SW.controller,nw=false;
+ const go=()=>{if(nw&&!document.querySelector('details.ns[open]')&&!document.querySelector('.pdv')&&!busy&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName||'')){nw=false;location.reload()}};
+ SW.addEventListener('controllerchange',()=>{if(!had){had=true;return}nw=true;go()});
+ document.addEventListener('toggle',()=>setTimeout(go,400),true);
+ let last=Date.now();const day=new Date().toDateString();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(new Date().toDateString()!==day){location.reload();return}go();if(Date.now()-last>6e4&&navigator.onLine!==false){last=Date.now();SW.getRegistration().then(r=>r&&r.update()).catch(()=>{})}})}
+
 /* חוברות: נשמרות פעם אחת מהקבצים, ונפתחות בתוך האפליקציה */
 let V=null;const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
 const close=()=>{if(V){V.off=true;V.e.remove();if(V.doc)V.doc.destroy();V=null;document.documentElement.style.overflow=''}};
