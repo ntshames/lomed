@@ -1759,8 +1759,12 @@ async function hgSync(det,k){if(det._hgb===k)return;det._hgb=k;const live=()=>de
   if(!hgOf(k).length){const z=det._hgNf?'':Object.values(HG.m).map(m=>hgDay(m.d)).filter(x=>x<k).sort().pop();if(k===key(today)&&z){await hgLoad(z);await hgSayLoad(z);if(!live())return;det._hg=det._hgSh=z;det._hgNo='היום עוד לא נשלחו הודעות. אלה ההודעות של '+esc(hgWd(z))+'.'}else det._hgNo=k===key(today)?'היום עוד לא נשלחו הודעות.':'ביום הזה לא נשלחו הודעות.'}
   else if(det._hg!==k){det._hg=k;det._hgSh='';const ls=det.querySelector('.hgls');if(ls)ls.innerHTML=''}
   await hgSayLoad(det._hg);if(!live())return;hgDraw(det);hgPrune()}
- catch(e){if(live()){det._hgNo='';hgNote(det,(navigator.onLine===false||e&&e.code==='offline'?'אין אינטרנט. מוצגות ההודעות שכבר נשמרו.':connErr(e)?'כדי להביא את ההודעות צריך את החיבור Apify או Bright Data ב־Claude: הגדרות ← מחברים.':e&&/not_granted|denied/.test(e.code||'')?'כדי להביא את ההודעות צריך לאשר לאפליקציה להשתמש בחיבור Apify.':'לא הצלחתי להביא את ההודעות.')+' <button type="button" class="cmb" data-hgu>נסה שוב</button>')}}
+ catch(e){if(live()){det._hgNo='';if(!hgOf(k).length&&!det._hgNf){const z=Object.values(HG.m).map(m=>hgDay(m.d)).filter(x=>x<k).sort().pop();if(z){det._hg=det._hgSh=z;await hgSayLoad(z);hgDraw(det)}}hgNote(det,(navigator.onLine===false||e&&e.code==='offline'?'אין אינטרנט. מוצגות ההודעות שכבר נשמרו.':connErr(e)?'כדי להביא את ההודעות צריך את החיבור Apify או Bright Data ב־Claude: הגדרות ← מחברים.':e&&/not_granted|denied/.test(e.code||'')?'כדי להביא את ההודעות צריך לאשר לאפליקציה להשתמש בחיבור Apify.':'לא הצלחתי להביא את ההודעות.')+' <button type="button" class="cmb" data-hgu>נסה שוב</button>')}}
  finally{if(det._hgb===k)det._hgb=null}}
+/* גרסת מסך הבית: שומרת מראש את ההודעות והתמונות של היום ושל אתמול, כדי שיהיו גם בלי אינטרנט */
+let hgAt=0,hgAb=false;async function hgAhead(){if(!window.__OFF||hgAb||document.hidden||navigator.onLine===false||Date.now()-hgAt<6e5)return;hgAb=true;
+ try{for(const k of[key(today),key(today-DAY)]){if(k===key(today)||!HG.f['x'+k])await hgLoad(k);renderStudy();for(const m of hgOf(k))for(let n=0;n<(m.p||[]).length;n++){if(m.p[n].v||navigator.onLine===false)continue;await hgImg(m,n).catch(()=>{});HGI.delete(hgPk(m,n))}}hgAt=Date.now();hgPrune()}catch(e){}hgAb=false}
+if(window.__OFF){setTimeout(hgAhead,4000);document.addEventListener('visibilitychange',()=>setTimeout(hgAhead,1500));window.addEventListener('online',()=>{hgAt=0;hgAhead()})}
 /* הכנת הקראה: Claude קורא את הכתוב בתמונות ומנקד, כדי שהקול יקרא נכון */
 const hgIdx=d=>{const A=[...d.querySelectorAll('.hgm')];if(TT.on&&TT.d===d&&TT.B.length){const a=TT.B[Math.min(TT.i,TT.B.length-1)].closest('.hgm');return Math.max(0,A.indexOf(a))}return d._hgs||0};
 const hgHeb=h=>/[א-ת]/.test(h||'');
